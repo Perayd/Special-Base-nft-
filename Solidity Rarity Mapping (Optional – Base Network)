@@ -1,0 +1,7 @@
+function rarity(uint256 tokenId) public pure returns (string memory) {
+    if (tokenId <= 1500) return "Common";
+    if (tokenId <= 2300) return "Uncommon";
+    if (tokenId <= 2700) return "Rare";
+    if (tokenId <= 2900) return "Epic";
+    return "Legendary";
+}
