@@ -1,0 +1,43 @@
+const fs = require("fs");
+const path = require("path");
+
+const TOTAL_ICONS = 3000;
+
+const rarities = [
+  { name: "Common", count: 1500 },
+  { name: "Uncommon", count: 800 },
+  { name: "Rare", count: 400 },
+  { name: "Epic", count: 200 },
+  { name: "Legendary", count: 100 },
+];
+
+const outputDir = "./generated";
+if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir);
+
+let tokenId = 1;
+let metadata = [];
+
+rarities.forEach(rarity => {
+  for (let i = 0; i < rarity.count; i++) {
+    const icon = {
+      name: `Base Icon #${tokenId}`,
+      description: "Base Network Icon Collection",
+      image: `ipfs://ICON_HASH/${tokenId}.png`,
+      attributes: [
+        { trait_type: "Network", value: "Base" },
+        { trait_type: "Rarity", value: rarity.name },
+        { trait_type: "Edition", value: tokenId }
+      ]
+    };
+
+    fs.writeFileSync(
+      path.join(outputDir, `${tokenId}.json`),
+      JSON.stringify(icon, null, 2)
+    );
+
+    metadata.push(icon);
+    tokenId++;
+  }
+});
+
+console.log("✅ 3000 icons metadata generated successfully!");
